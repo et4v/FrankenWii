@@ -1,0 +1,31 @@
+#cloud-config
+# ubuntu server autoinstall config. copy to user-data, fill in the two
+# REPLACE_ME values, and put it + meta-data on a FAT32 usb labeled CIDATA.
+autoinstall:
+  version: 1
+
+  locale: en_US.UTF-8
+  keyboard:
+    layout: us
+
+  identity:
+    hostname: frankenwii
+    username: frankenwii-admin
+    # password hash from `openssl passwd -6`, never the plain password
+    password: "REPLACE_ME_WITH_OUTPUT_OF: openssl passwd -6"
+
+  ssh:
+    install-server: true
+    # key-only login, no password auth over the network
+    allow-pw: false
+    authorized-keys:
+      - "REPLACE_ME_WITH_YOUR_PUBLIC_KEY (cat ~/.ssh/id_ed25519.pub)"
+
+  storage:
+    layout:
+      name: direct
+
+  packages:
+    - openssh-server
+
+  updates: security

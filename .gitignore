@@ -1,0 +1,13 @@
+# platformio / editor
+.pio/
+.vscode/
+*.o
+
+# macos
+.DS_Store
+
+# installer isos (rebuilt by linux/iso-build/)
+*.iso
+
+# real autoinstall config has a password hash, see user-data.example
+linux/autoinstall/user-data
